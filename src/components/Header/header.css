@@ -210,6 +210,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 1000;
   background: var(--color-whitesmoke);
   border-top: 1px solid var(--color-border);
   padding: var(--spacing-xl) var(--spacing-lg);

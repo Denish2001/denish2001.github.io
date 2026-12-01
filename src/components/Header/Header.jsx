@@ -57,52 +57,56 @@ const Header = () => {
   const toggleMenu = useCallback(() => setMenuOpen((v) => !v), []);
 
   return (
-    <header
-      className={[
-        'header',
-        scrolled ? 'header--scrolled' : '',
-        overHero ? 'header--over-hero' : '',
-        menuOpen ? 'header--open' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      <div className="header__inner">
-        <Link to="/" className="header__wordmark" aria-label="Denish Awajo — home">
-          Denish Awajo
-        </Link>
+    <>
+      <header
+        className={[
+          'header',
+          scrolled ? 'header--scrolled' : '',
+          overHero ? 'header--over-hero' : '',
+          menuOpen ? 'header--open' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        <div className="header__inner">
+          <Link to="/" className="header__wordmark" aria-label="Denish Awajo — home">
+            Denish Awajo
+          </Link>
 
-        <nav className="header__nav" aria-label="Primary">
-          <ul className="header__list">
-            {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.path;
-              return (
-                <li key={item.path}>
-                  <Link
-                    to={item.path}
-                    className={`header__link ${active ? 'is-active' : ''}`}
-                    aria-current={active ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+          <nav className="header__nav" aria-label="Primary">
+            <ul className="header__list">
+              {NAV_ITEMS.map((item) => {
+                const active = location.pathname === item.path;
+                return (
+                  <li key={item.path}>
+                    <Link
+                      to={item.path}
+                      className={`header__link ${active ? 'is-active' : ''}`}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
 
-        <button
-          type="button"
-          className="header__toggle"
-          onClick={toggleMenu}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-        >
-          {menuOpen ? <BiX size={26} /> : <BiMenuAltRight size={26} />}
-        </button>
-      </div>
+          <button
+            type="button"
+            className="header__toggle"
+            onClick={toggleMenu}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
+            {menuOpen ? <BiX size={26} /> : <BiMenuAltRight size={26} />}
+          </button>
+        </div>
+      </header>
 
+      {/* Mobile menu is a SIBLING of the header, not a child,
+          so it escapes the header's fixed-height stacking context. */}
       <div
         id="mobile-menu"
         className={`header__mobile ${menuOpen ? 'is-open' : ''}`}
@@ -128,7 +132,7 @@ const Header = () => {
           </ul>
         </nav>
       </div>
-    </header>
+    </>
   );
 };
 
