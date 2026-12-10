@@ -195,3 +195,18 @@
     width: 100%;
   }
 }
+.contact__success {
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: rgba(0, 128, 0, 0.1);
+  color: #1a7f37;
+  font-size: 1rem;
+}
+
+.contact__field [role="alert"],
+.contact__field .contact__error {
+  color: #d93025;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: block;
+}

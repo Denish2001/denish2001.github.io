@@ -1,18 +1,12 @@
 // Contact.jsx
-import React, { useState } from 'react';
+import React from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import { MdCall, MdEmail } from 'react-icons/md';
 import { BsWhatsapp } from 'react-icons/bs';
 import './Contact.css';
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
-
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(form);
-    setForm({ name: '', phone: '', email: '', message: '' });
-  };
+  const [state, handleSubmit] = useForm('xaejqljb');
 
   const methods = [
     { icon: MdCall, label: 'Phone', value: '+254 705 369 048', href: 'tel:+254705369048' },
@@ -60,55 +54,78 @@ const Contact = () => {
         {/* Right – Form */}
         <div className="contact__form-wrapper">
           <h3 className="contact__form-title">Send a message</h3>
-          <form onSubmit={handleSubmit} className="contact__form">
-            <div className="contact__field">
-              <input
-                type="text"
-                name="name"
-                id="contact-name"
-                value={form.name}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="contact-name">Name</label>
-            </div>
-            <div className="contact__field">
-              <input
-                type="tel"
-                name="phone"
-                id="contact-phone"
-                value={form.phone}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="contact-phone">Phone</label>
-            </div>
-            <div className="contact__field">
-              <input
-                type="email"
-                name="email"
-                id="contact-email"
-                value={form.email}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="contact-email">Email</label>
-            </div>
-            <div className="contact__field">
-              <textarea
-                name="message"
-                id="contact-message"
-                rows={4}
-                value={form.message}
-                onChange={handleChange}
-                required
-              />
-              <label htmlFor="contact-message">Message</label>
-            </div>
-            <button type="submit" className="hero__button hero__button--primary">
-              Send
-            </button>
-          </form>
+
+          {state.succeeded ? (
+            <p className="contact__success">
+              Thanks for reaching out! I'll get back to you soon.
+            </p>
+          ) : (
+            <form onSubmit={handleSubmit} className="contact__form">
+              <div className="contact__field">
+                <input
+                  type="text"
+                  name="name"
+                  id="contact-name"
+                  required
+                />
+                <label htmlFor="contact-name">Name</label>
+                <ValidationError
+                  prefix="Name"
+                  field="name"
+                  errors={state.errors}
+                />
+              </div>
+              <div className="contact__field">
+                <input
+                  type="tel"
+                  name="phone"
+                  id="contact-phone"
+                  required
+                />
+                <label htmlFor="contact-phone">Phone</label>
+                <ValidationError
+                  prefix="Phone"
+                  field="phone"
+                  errors={state.errors}
+                />
+              </div>
+              <div className="contact__field">
+                <input
+                  type="email"
+                  name="email"
+                  id="contact-email"
+                  required
+                />
+                <label htmlFor="contact-email">Email</label>
+                <ValidationError
+                  prefix="Email"
+                  field="email"
+                  errors={state.errors}
+                />
+              </div>
+              <div className="contact__field">
+                <textarea
+                  name="message"
+                  id="contact-message"
+                  rows={4}
+                  required
+                />
+                <label htmlFor="contact-message">Message</label>
+                <ValidationError
+                  prefix="Message"
+                  field="message"
+                  errors={state.errors}
+                />
+              </div>
+              <button
+                type="submit"
+                className="hero__button hero__button--primary"
+                disabled={state.submitting}
+              >
+                {state.submitting ? 'Sending...' : 'Send'}
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </section>
